@@ -8,7 +8,7 @@
           assign use_alternative_logo = true
         elsif template.name == 'product' and block.settings.use_alternative_logo_product
           assign use_alternative_logo = true
-        elsif template.name == 'search' and block.settings.use_alternative_logo_search
+        elsif template.name == 'search' or template.name == 'list-collections' or template.name == 'cart'
           assign use_alternative_logo = true
         endif
       endif
@@ -16,10 +16,10 @@
 
     {%- style -%}
     {% if use_alternative_logo %}
-    .site-header__logo .logo--default-for-template {
+    .site-header__logo a.logo--default-for-template {
       display: none;
     }
-    .site-header__logo .logo--alternative-for-template {
+    .site-header__logo a.logo--alternative-for-template {
       display: block;
     }
     {% endif %}
