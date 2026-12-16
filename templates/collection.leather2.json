@@ -28,21 +28,6 @@
     "collection_slider_ddKWri": {
       "type": "collection-slider",
       "blocks": {
-        "collection_nT6VNg": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "custom_title": "ORIGAMI"
-          }
-        },
-        "collection_rJPBW6": {
-          "type": "collection",
-          "settings": {
-            "collection": "origin-tote-bag",
-            "custom_image": "shopify://shop_images/IMG_9960.png",
-            "custom_title": "TOTE"
-          }
-        },
         "collection_nCkKFF": {
           "type": "collection",
           "settings": {
@@ -59,12 +44,28 @@
             "custom_title": "Hobo"
           }
         },
+        "collection_rJPBW6": {
+          "type": "collection",
+          "settings": {
+            "collection": "origin-tote-bag",
+            "custom_image": "shopify://shop_images/IMG_9960.png",
+            "custom_title": "TOTE"
+          }
+        },
         "collection_HaqEeH": {
           "type": "collection",
           "settings": {
             "collection": "buckle-bag",
             "custom_image": "shopify://shop_images/IMG_7369_JPG.png",
             "custom_title": "BUCKLE"
+          }
+        },
+        "collection_nT6VNg": {
+          "type": "collection",
+          "settings": {
+            "collection": "origami-bag",
+            "custom_image": "shopify://shop_images/IMG_9900.png",
+            "custom_title": "ORIGAMI"
           }
         },
         "collection_cRwFje": {
@@ -165,11 +166,11 @@
         }
       },
       "block_order": [
-        "collection_nT6VNg",
-        "collection_rJPBW6",
         "collection_nCkKFF",
         "collection_RUhfck",
+        "collection_rJPBW6",
         "collection_HaqEeH",
+        "collection_nT6VNg",
         "collection_cRwFje",
         "collection_wB7ytJ",
         "collection_6kzg64",
