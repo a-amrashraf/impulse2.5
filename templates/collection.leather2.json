@@ -28,6 +28,14 @@
     "collection_slider_ddKWri": {
       "type": "collection-slider",
       "blocks": {
+        "collection_rJPBW6": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "custom_image": "shopify://shop_images/IMG_9960.png",
+            "custom_title": "TOTE"
+          }
+        },
         "collection_nCkKFF": {
           "type": "collection",
           "settings": {
@@ -150,6 +158,7 @@
         }
       },
       "block_order": [
+        "collection_rJPBW6",
         "collection_nCkKFF",
         "collection_RUhfck",
         "collection_HaqEeH",
