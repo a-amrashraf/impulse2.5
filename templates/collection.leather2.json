@@ -28,10 +28,17 @@
     "collection_slider_ddKWri": {
       "type": "collection-slider",
       "blocks": {
-        "collection_rJPBW6": {
+        "collection_nT6VNg": {
           "type": "collection",
           "settings": {
             "collection": "",
+            "custom_title": "ORIGAMI"
+          }
+        },
+        "collection_rJPBW6": {
+          "type": "collection",
+          "settings": {
+            "collection": "origin-tote-bag",
             "custom_image": "shopify://shop_images/IMG_9960.png",
             "custom_title": "TOTE"
           }
@@ -158,6 +165,7 @@
         }
       },
       "block_order": [
+        "collection_nT6VNg",
         "collection_rJPBW6",
         "collection_nCkKFF",
         "collection_RUhfck",
