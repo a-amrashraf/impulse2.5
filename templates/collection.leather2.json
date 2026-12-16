@@ -46,6 +46,7 @@
         },
         "collection_rJPBW6": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "origin-tote-bag",
             "custom_image": "shopify://shop_images/IMG_9960.png",
