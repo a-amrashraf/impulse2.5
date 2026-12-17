@@ -353,8 +353,8 @@
       ],
       "name": "Products Grid New",
       "settings": {
-        "title": "THE EXCLUSIVES",
-        "collection": "exclusive-swan",
+        "title": "Suede",
+        "collection": "bat-suede",
         "enable_sidebar": false,
         "collapsed": false,
         "filter_style": "drawer",
