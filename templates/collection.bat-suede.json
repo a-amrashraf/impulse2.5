@@ -106,11 +106,11 @@
     "collection_slider_tJmrtA": {
       "type": "collection-slider",
       "blocks": {
-        "collection_XQW6af": {
+        "collection_kWYC4y": {
           "type": "collection",
           "settings": {
             "collection": "exclusive-edition",
-            "custom_image": "shopify://shop_images/transparent_tiger_-_only.png",
+            "custom_image": "shopify://shop_images/IMG_8851.png",
             "custom_title": "EXCLUSIVE"
           }
         },
@@ -236,7 +236,7 @@
         }
       },
       "block_order": [
-        "collection_XQW6af",
+        "collection_kWYC4y",
         "collection_Q8DM9q",
         "collection_qaqFVn",
         "collection_NemgEB",
