@@ -128,8 +128,8 @@
         "announcement-1"
       ],
       "settings": {
-        "announcement_background_color": "",
-        "announcement_text_color": "",
+        "announcement_background_color": "#000000",
+        "announcement_text_color": "#FFFFFF",
         "announcement_compact": true,
         "announcement_width": 100
       }
