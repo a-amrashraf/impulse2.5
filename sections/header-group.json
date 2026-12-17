@@ -14,6 +14,12 @@
     "scrolling_text_BmWKG3": {
       "type": "scrolling-text",
       "blocks": {
+        "text_PkMHRC": {
+          "type": "text",
+          "settings": {
+            "text": "UNLOCK FREE SHIPPING OVER 2K  🚀 | GET 15% OFF + FREE SHIPPING OVER 3K"
+          }
+        },
         "text_BwCRij": {
           "type": "text",
           "disabled": true,
@@ -37,12 +43,14 @@
         },
         "text_qcWTHj": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "🔗 EXCLUSIVE. LIMITED. NEVER REPEATED"
           }
         }
       },
       "block_order": [
+        "text_PkMHRC",
         "text_BwCRij",
         "text_9dPppf",
         "text_6JGHjb",
@@ -62,7 +70,35 @@
         "text_size": 10,
         "text_spacing": true,
         "direction": "left",
-        "speed": 100,
+        "speed": 140,
+        "scrolling_text_width": 100
+      }
+    },
+    "scrolling_text_LiyKMC": {
+      "type": "scrolling-text",
+      "blocks": {
+        "text_nk8Dwp": {
+          "type": "text",
+          "settings": {
+            "text": "🚨 BUY 3 ITEMS — SAVE 20% + FREE SHIPPING 🚨"
+          }
+        }
+      },
+      "block_order": [
+        "text_nk8Dwp"
+      ],
+      "disabled": true,
+      "name": "t:sections.marquee.presets.scrolling_text.name",
+      "settings": {
+        "text": "🚨 BUY 3 ITEMS — SAVE 20% + FREE SHIPPING 🚨",
+        "separator": "•",
+        "text_color": "#000000",
+        "background_color": "#FFFFFF",
+        "link": "",
+        "text_size": 12,
+        "text_spacing": true,
+        "direction": "left",
+        "speed": 200,
         "scrolling_text_width": 100
       }
     },
@@ -91,7 +127,6 @@
         "announcement-0",
         "announcement-1"
       ],
-      "disabled": true,
       "settings": {
         "announcement_background_color": "",
         "announcement_text_color": "",
@@ -166,6 +201,7 @@
   },
   "order": [
     "scrolling_text_BmWKG3",
+    "scrolling_text_LiyKMC",
     "announcement",
     "scrolling_text_YpaCCV",
     "header"
