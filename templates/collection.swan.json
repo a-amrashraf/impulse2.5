@@ -101,6 +101,14 @@
             "custom_title": "BUCKLE"
           }
         },
+        "collection_AiVjcq": {
+          "type": "collection",
+          "settings": {
+            "collection": "origami-bag",
+            "custom_image": "shopify://shop_images/IMG_9900.png",
+            "custom_title": "ORIGAMI"
+          }
+        },
         "collection_mhAF9a": {
           "type": "collection",
           "settings": {
@@ -202,6 +210,7 @@
         "collection_zwgbEz",
         "collection_aaTNH8",
         "collection_ckxeap",
+        "collection_AiVjcq",
         "collection_mhAF9a",
         "collection_t8aFTV",
         "collection_8iziXb",
