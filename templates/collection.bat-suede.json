@@ -103,6 +103,171 @@
         "padding_bottom_mobile": 16
       }
     },
+    "collection_slider_tJmrtA": {
+      "type": "collection-slider",
+      "blocks": {
+        "collection_XQW6af": {
+          "type": "collection",
+          "settings": {
+            "collection": "exclusive-edition",
+            "custom_image": "shopify://shop_images/transparent_tiger_-_only.png",
+            "custom_title": "EXCLUSIVE"
+          }
+        },
+        "collection_Q8DM9q": {
+          "type": "collection",
+          "settings": {
+            "collection": "hobo-bag",
+            "custom_image": "shopify://shop_images/Hobo-removebg-preview.png",
+            "custom_title": "Hobo"
+          }
+        },
+        "collection_qaqFVn": {
+          "type": "collection",
+          "settings": {
+            "collection": "buckle-bag",
+            "custom_image": "shopify://shop_images/IMG_7369_JPG_f3e62270-0653-4657-a3f8-30c7f997cd91.png",
+            "custom_title": "BUCKLE"
+          }
+        },
+        "collection_NemgEB": {
+          "type": "collection",
+          "settings": {
+            "collection": "origami-bag",
+            "custom_image": "shopify://shop_images/IMG_9900.png",
+            "custom_title": "ORIGAMI"
+          }
+        },
+        "collection_ftGtyj": {
+          "type": "collection",
+          "settings": {
+            "collection": "baguette-bag",
+            "custom_image": "shopify://shop_images/Baguette_-removebg-preview.png",
+            "custom_title": "Baguette"
+          }
+        },
+        "collection_397nYd": {
+          "type": "collection",
+          "settings": {
+            "collection": "swan-bag",
+            "custom_image": "shopify://shop_images/ssds.png",
+            "custom_title": "SWAN"
+          }
+        },
+        "collection_B8XPyg": {
+          "type": "collection",
+          "settings": {
+            "collection": "bat-bag",
+            "custom_image": "shopify://shop_images/IMG_6322.png",
+            "custom_title": "Bat"
+          }
+        },
+        "collection_kkwctH": {
+          "type": "collection",
+          "settings": {
+            "collection": "miss-mess-bag",
+            "custom_image": "shopify://shop_images/IMG_6952_JPG.jpg",
+            "custom_title": "MISSMESS"
+          }
+        },
+        "collection_g3CdLY": {
+          "type": "collection",
+          "settings": {
+            "collection": "muse-bag",
+            "custom_image": "shopify://shop_images/IMG_6951_JPG.jpg",
+            "custom_title": "MUSE"
+          }
+        },
+        "collection_Ccq7LG": {
+          "type": "collection",
+          "settings": {
+            "collection": "scrunch-bag",
+            "custom_image": "shopify://shop_images/Scrunch-removebg-preview.png",
+            "custom_title": "Scrunch"
+          }
+        },
+        "collection_kaBEe4": {
+          "type": "collection",
+          "settings": {
+            "collection": "bowler-bag",
+            "custom_image": "shopify://shop_images/Bowler-removebg-preview.png",
+            "custom_title": "BOWLER"
+          }
+        },
+        "collection_3xUEe4": {
+          "type": "collection",
+          "settings": {
+            "collection": "capsule-bag",
+            "custom_image": "shopify://shop_images/NEW_BAG_PNG_1.png",
+            "custom_title": "CAPSULE"
+          }
+        },
+        "collection_PqPt4M": {
+          "type": "collection",
+          "settings": {
+            "collection": "barque-bag",
+            "custom_image": "shopify://shop_images/Barque_Top_Bar_-_Bag_Only.png",
+            "custom_title": "BARQUE"
+          }
+        },
+        "collection_riVUbH": {
+          "type": "collection",
+          "settings": {
+            "collection": "halo-bag",
+            "custom_image": "shopify://shop_images/Halo-removebg-preview.png",
+            "custom_title": "Halo"
+          }
+        },
+        "collection_NG9UJ9": {
+          "type": "collection",
+          "settings": {
+            "collection": "croco-bag",
+            "custom_image": "shopify://shop_images/Croco-removebg-preview.png",
+            "custom_title": "Croco"
+          }
+        },
+        "collection_gJrVNU": {
+          "type": "collection",
+          "settings": {
+            "collection": "token-bag",
+            "custom_image": "shopify://shop_images/Token-removebg-preview.png",
+            "custom_title": "Token"
+          }
+        }
+      },
+      "block_order": [
+        "collection_XQW6af",
+        "collection_Q8DM9q",
+        "collection_qaqFVn",
+        "collection_NemgEB",
+        "collection_ftGtyj",
+        "collection_397nYd",
+        "collection_B8XPyg",
+        "collection_kkwctH",
+        "collection_g3CdLY",
+        "collection_Ccq7LG",
+        "collection_kaBEe4",
+        "collection_3xUEe4",
+        "collection_PqPt4M",
+        "collection_riVUbH",
+        "collection_NG9UJ9",
+        "collection_gJrVNU"
+      ],
+      "name": "Collection Navigation",
+      "settings": {
+        "title": "",
+        "image_shape": "square",
+        "image_ratio": "square",
+        "image_size_desktop": 64,
+        "image_size_mobile": 58,
+        "gap_value": 0,
+        "padding_top": 8,
+        "padding_bottom": 4,
+        "padding_horizontal": 0,
+        "collection_name_font_size": 10,
+        "items_alignment": "flex-start"
+      }
+    },
     "main-collection": {
       "type": "main-collection",
       "blocks": {
@@ -250,6 +415,7 @@
     "promo-grid",
     "collection-header",
     "products_grid_new_7DEWfY",
+    "collection_slider_tJmrtA",
     "main-collection",
     "products_grid_new_FNYTW9",
     "countdown",
