@@ -57,39 +57,41 @@
   </div>
   {% endif %}
 
-  <div class="category-bar">
-    {% for block in section.blocks %}
-      {%- assign collection = collections[block.settings.collection] -%}
-      {%- assign item_image = block.settings.custom_image -%}
-      {%- assign item_title = block.settings.custom_title -%}
-      {%- assign display_title = item_title | default: collection.title -%}
-      {%- assign title_parts = display_title | split: ' ' -%}
-      
-      {%- if collection != blank or item_image != blank -%}
-        <a href="{{ collection.url | default: '#' }}" class="category-item" {{ block.shopify_attributes }}>
-          <div class="category-image-wrapper">
-             {%- if item_image != blank -%}
-               <img src="{{ item_image | img_url: '300x' }}" alt="{{ item_title | default: collection.title | escape }}" loading="lazy">
-             {%- elsif collection.image -%}
-               <img src="{{ collection.image | img_url: '300x' }}" alt="{{ collection.title | escape }}" loading="lazy">
-             {%- elsif collection.products.first and collection.products.first.featured_image -%}
-               <img src="{{ collection.products.first.featured_image | img_url: '300x' }}" alt="{{ collection.title | escape }}" loading="lazy">
-             {%- else -%}
-                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
-             {%- endif -%}
-          </div>
-          <span class="category-title">
-            {%- if title_parts.size == 2 -%}
-              {{ title_parts[0] | escape }}<br>
-              {{ title_parts[1] | escape }}
-            {%- else -%}
-              {{ display_title | escape }}
-            {%- endif -%}
-          </span>
-        </a>
-      {%- endif -%}
-    {% endfor %}
-  </div>
+  <nav class="category-bar" aria-label="{{ section.settings.title | default: 'Collections' | escape }}" tabindex="0">
+    <div class="category-bar-track">
+      {% for block in section.blocks %}
+        {%- assign collection = collections[block.settings.collection] -%}
+        {%- assign item_image = block.settings.custom_image -%}
+        {%- assign item_title = block.settings.custom_title -%}
+        {%- assign display_title = item_title | default: collection.title -%}
+        {%- assign title_parts = display_title | split: ' ' -%}
+
+        {%- if collection != blank or item_image != blank -%}
+          <a href="{{ collection.url | default: '#' }}" class="category-item" {{ block.shopify_attributes }}>
+            <div class="category-image-wrapper">
+               {%- if item_image != blank -%}
+                 <img src="{{ item_image | img_url: '300x' }}" alt="{{ item_title | default: collection.title | escape }}" loading="lazy">
+               {%- elsif collection.image -%}
+                 <img src="{{ collection.image | img_url: '300x' }}" alt="{{ collection.title | escape }}" loading="lazy">
+               {%- elsif collection.products.first and collection.products.first.featured_image -%}
+                 <img src="{{ collection.products.first.featured_image | img_url: '300x' }}" alt="{{ collection.title | escape }}" loading="lazy">
+               {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+               {%- endif -%}
+            </div>
+            <span class="category-title">
+              {%- if title_parts.size == 2 -%}
+                {{ title_parts[0] | escape }}<br>
+                {{ title_parts[1] | escape }}
+              {%- else -%}
+                {{ display_title | escape }}
+              {%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+      {% endfor %}
+    </div>
+  </nav>
 </div>
 
 {% schema %}
@@ -267,33 +269,42 @@
 }
 
 .category-bar {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.category-bar-track {
   display: flex;
   flex-wrap: nowrap;
-  overflow-x: auto;
   gap: var(--gap, 24px);
-  padding: 0;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+  width: max-content;
+  min-width: 100%;
   justify-content: var(--items-justify, center);
-  width: 100%;
 }
 
 /* If user chose flex-start, keep left alignment on small screens
    but center items on desktop so the block appears centered */
-.items-align-flex-start .category-bar {
+.items-align-flex-start .category-bar-track {
   justify-content: flex-start;
 }
 
 @media screen and (min-width: 769px) {
-  .items-align-flex-start .category-bar {
+  .items-align-flex-start .category-bar-track {
     justify-content: center;
   }
 }
 
-/* Hide scrollbar for Chrome/Safari/Opera */
 .category-bar::-webkit-scrollbar {
-  display: none; 
+  height: 6px;
+}
+
+.category-bar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
 }
 
 /* Individual item styling */
@@ -358,7 +369,7 @@
     padding-left: var(--padding-h, 16px);
     padding-right: var(--padding-h, 16px);
   }
-  .category-bar {
+  .category-bar-track {
     gap: var(--gap, 16px);
   }
   .category-item {
