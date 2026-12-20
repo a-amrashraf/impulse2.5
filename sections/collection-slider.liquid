@@ -50,6 +50,7 @@
   --image-width-m: {{ image_width_mobile }};
   --image-object-fit: {% if section.settings.image_shape == 'circle' %}cover{% else %}contain{% endif %};
   --collection-name-font-size: {{ section.settings.collection_name_font_size | default: 3 }}px;
+  --scrollbar-spacing: {{ section.settings.scrollbar_spacing | default: 8 }}px;
 ">
   {% if section.settings.title != blank %}
   <div class="section-header text-center">
@@ -165,6 +166,16 @@
       "unit": "px",
       "label": "Space between items",
       "default": 24
+    },
+    {
+      "type": "range",
+      "id": "scrollbar_spacing",
+      "label": "Space between collections and scrollbar",
+      "default": 8,
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px"
     },
     {
       "type": "range",
@@ -301,6 +312,22 @@
 
 .category-bar::-webkit-scrollbar {
   display: none;
+}
+
+@media screen and (min-width: 769px) {
+  .category-bar {
+    scrollbar-width: thin;
+    -ms-overflow-style: auto;
+  }
+
+  .category-bar-track {
+    padding-bottom: var(--scrollbar-spacing, 8px);
+  }
+
+  .category-bar::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+  }
 }
 
 /* Individual item styling */
