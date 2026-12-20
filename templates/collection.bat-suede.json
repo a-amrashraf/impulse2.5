@@ -122,6 +122,14 @@
             "custom_title": "Hobo"
           }
         },
+        "collection_MdgURX": {
+          "type": "collection",
+          "settings": {
+            "collection": "origin-tote-bag",
+            "custom_image": "shopify://shop_images/IMG_9960.png",
+            "custom_title": "TOTE"
+          }
+        },
         "collection_qaqFVn": {
           "type": "collection",
           "settings": {
@@ -238,6 +246,7 @@
       "block_order": [
         "collection_kWYC4y",
         "collection_Q8DM9q",
+        "collection_MdgURX",
         "collection_qaqFVn",
         "collection_NemgEB",
         "collection_ftGtyj",
