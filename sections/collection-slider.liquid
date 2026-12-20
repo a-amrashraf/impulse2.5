@@ -283,18 +283,22 @@
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
-  width: 100%;
+  width: calc(100% + var(--padding-h, 20px) + var(--padding-h, 20px));
+  margin-left: calc(0px - var(--padding-h, 20px));
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
 .category-bar-track {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--gap, 24px);
   width: max-content;
   min-width: 100%;
+  padding-left: var(--padding-h, 20px);
+  padding-right: var(--padding-h, 20px);
   justify-content: var(--items-justify, center);
 }
 
