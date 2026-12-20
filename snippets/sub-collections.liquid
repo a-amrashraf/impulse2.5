@@ -9,7 +9,30 @@
   endcapture
 -%}
 
-<div class="grid grid--uniform{% unless settings.collection_grid_gutter %} grid--no-gutters{% endunless %}">
+{% style %}
+  .sub-collections-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sub-collections-scroll > .grid__item {
+    flex: 0 0 220px;
+    float: none;
+    width: 220px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .sub-collections-scroll > .grid__item {
+      flex-basis: 44vw;
+      width: 44vw;
+    }
+  }
+{% endstyle %}
+
+<div class="grid grid--uniform sub-collections-scroll{% unless settings.collection_grid_gutter %} grid--no-gutters{% endunless %}">
   {%- for sub_collection_link in sub_collection_links -%}
     {%- if sub_collection_link.url contains '/collections/' -%}
       {%- liquid
@@ -23,7 +46,7 @@
           {%- render 'collection-grid-item',
             collection: sub_collection,
             gridView: gridView,
-            collection_title: sub_collection_link.title
+            collection_title: sub_collection_link.title,
             per_row: per_row,
             sizeVariable: gridView,
             fallback: 'variable',
