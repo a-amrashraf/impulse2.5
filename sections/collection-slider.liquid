@@ -37,7 +37,7 @@
   {%- assign image_height_mobile = base_size_m | append: "px" -%}
 {%- endif -%}
 
-<div class="category-bar-wrapper {% if items_alignment == 'flex-start' %}items-align-flex-start{% endif %}" style="
+<div id="CategoryBarWrapper-{{ section.id }}" class="category-bar-wrapper {% if items_alignment == 'flex-start' %}items-align-flex-start{% endif %}" style="
   --gap: {{ gap_value }}px; 
   --padding-top: {{ padding_top }}px; 
   --padding-bottom: {{ padding_bottom }}px;
@@ -58,7 +58,7 @@
   </div>
   {% endif %}
 
-  <nav class="category-bar" aria-label="{{ section.settings.title | default: 'Collections' | escape }}" tabindex="0">
+  <nav id="CategoryBar-{{ section.id }}" class="category-bar" aria-label="{{ section.settings.title | default: 'Collections' | escape }}" tabindex="0">
     <div class="category-bar-track">
       {% for block in section.blocks %}
         {%- assign collection = collections[block.settings.collection] -%}
@@ -93,7 +93,113 @@
       {% endfor %}
     </div>
   </nav>
+  <div
+    class="category-scrollbar"
+    role="scrollbar"
+    aria-label="Scroll collections"
+    aria-controls="CategoryBar-{{ section.id }}"
+    aria-orientation="horizontal"
+    aria-valuemin="0"
+    aria-valuemax="0"
+    aria-valuenow="0"
+    tabindex="0"
+  >
+    <span class="category-scrollbar-thumb"></span>
+  </div>
 </div>
+
+<script>
+  (() => {
+    const wrapper = document.getElementById('CategoryBarWrapper-{{ section.id }}');
+    if (!wrapper) return;
+
+    const scroller = wrapper.querySelector('.category-bar');
+    const scrollbar = wrapper.querySelector('.category-scrollbar');
+    const thumb = wrapper.querySelector('.category-scrollbar-thumb');
+    if (!scroller || !scrollbar || !thumb) return;
+
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+
+    const updateScrollbar = () => {
+      const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const trackWidth = scrollbar.clientWidth;
+      const thumbWidth = trackWidth
+        ? Math.min(trackWidth, Math.max(24, trackWidth * scroller.clientWidth / scroller.scrollWidth))
+        : 0;
+      const maxThumbOffset = Math.max(0, trackWidth - thumbWidth);
+      const thumbOffset = maxScroll
+        ? (scroller.scrollLeft / maxScroll) * maxThumbOffset
+        : 0;
+
+      scrollbar.hidden = maxScroll === 0 || trackWidth === 0;
+      scrollbar.setAttribute('aria-valuemax', String(maxScroll));
+      scrollbar.setAttribute('aria-valuenow', String(Math.round(scroller.scrollLeft)));
+      thumb.style.width = `${thumbWidth}px`;
+      thumb.style.transform = `translateX(${thumbOffset}px)`;
+    };
+
+    scrollbar.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+
+      if (event.target === thumb) {
+        dragging = true;
+        dragStartX = event.clientX;
+        dragStartScroll = scroller.scrollLeft;
+        scrollbar.setPointerCapture(event.pointerId);
+      } else {
+        const bounds = scrollbar.getBoundingClientRect();
+        const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        const maxThumbOffset = Math.max(0, bounds.width - thumb.offsetWidth);
+        const thumbOffset = Math.max(
+          0,
+          Math.min(maxThumbOffset, event.clientX - bounds.left - thumb.offsetWidth / 2)
+        );
+        scroller.scrollLeft = maxThumbOffset
+          ? (thumbOffset / maxThumbOffset) * maxScroll
+          : 0;
+      }
+    });
+
+    scrollbar.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const maxThumbOffset = Math.max(0, scrollbar.clientWidth - thumb.offsetWidth);
+      if (maxThumbOffset === 0) return;
+      scroller.scrollLeft = dragStartScroll + (
+        (event.clientX - dragStartX) / maxThumbOffset
+      ) * maxScroll;
+    });
+
+    const stopDragging = () => {
+      dragging = false;
+    };
+    scrollbar.addEventListener('pointerup', stopDragging);
+    scrollbar.addEventListener('pointercancel', stopDragging);
+
+    scrollbar.addEventListener('keydown', (event) => {
+      const step = Math.max(40, scroller.clientWidth * 0.8);
+      if (event.key === 'ArrowLeft') scroller.scrollBy({ left: -step, behavior: 'smooth' });
+      else if (event.key === 'ArrowRight') scroller.scrollBy({ left: step, behavior: 'smooth' });
+      else if (event.key === 'Home') scroller.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (event.key === 'End') scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
+      else return;
+      event.preventDefault();
+    });
+
+    scroller.addEventListener('scroll', updateScrollbar);
+    window.addEventListener('resize', updateScrollbar);
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(updateScrollbar);
+      resizeObserver.observe(scroller);
+      resizeObserver.observe(scroller.firstElementChild);
+      resizeObserver.observe(scrollbar);
+    }
+
+    updateScrollbar();
+  })();
+</script>
 
 {% schema %}
 {
@@ -290,6 +396,10 @@
   -ms-overflow-style: none;
 }
 
+.category-bar::-webkit-scrollbar {
+  display: none;
+}
+
 .category-bar-track {
   box-sizing: border-box;
   display: flex;
@@ -300,6 +410,36 @@
   padding-left: var(--padding-h, 20px);
   padding-right: var(--padding-h, 20px);
   justify-content: var(--items-justify, center);
+}
+
+.category-scrollbar {
+  display: none;
+  position: relative;
+  width: 80%;
+  height: 6px;
+  margin: var(--scrollbar-spacing, 8px) auto 0;
+  border-radius: 999px;
+  background: #d9d9d9;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.category-scrollbar[hidden] {
+  display: none;
+}
+
+.category-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #000;
+  cursor: grab;
+}
+
+.category-scrollbar-thumb:active {
+  cursor: grabbing;
 }
 
 /* If user chose flex-start, keep left alignment on small screens
@@ -314,23 +454,14 @@
   }
 }
 
-.category-bar::-webkit-scrollbar {
-  display: none;
-}
-
 @media screen and (min-width: 769px) {
   .category-bar {
-    scrollbar-width: thin;
-    -ms-overflow-style: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .category-bar-track {
-    padding-bottom: var(--scrollbar-spacing, 8px);
-  }
-
-  .category-bar::-webkit-scrollbar {
+  .category-scrollbar {
     display: block;
-    height: 6px;
   }
 }
 
