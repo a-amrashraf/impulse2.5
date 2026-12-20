@@ -236,7 +236,7 @@
         "padding_bottom": 4,
         "padding_horizontal": 0,
         "collection_name_font_size": 10,
-        "items_alignment": "flex-start"
+        "items_alignment": "center"
       }
     },
     "main-collection": {
