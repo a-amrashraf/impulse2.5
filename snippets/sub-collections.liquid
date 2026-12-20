@@ -10,18 +10,33 @@
 -%}
 
 {% style %}
-  .sub-collections-scroll {
-    display: flex;
-    flex-wrap: nowrap;
+  .sub-collections-scroll-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 20px 12px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .sub-collections-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+  }
+
+  .sub-collections-scroll::after {
+    display: none;
   }
 
   .sub-collections-scroll > .grid__item {
     flex: 0 0 220px;
     float: none;
     width: 220px;
+    padding: 0;
   }
 
   @media only screen and (max-width: 768px) {
@@ -32,28 +47,30 @@
   }
 {% endstyle %}
 
-<div class="grid grid--uniform sub-collections-scroll{% unless settings.collection_grid_gutter %} grid--no-gutters{% endunless %}">
-  {%- for sub_collection_link in sub_collection_links -%}
-    {%- if sub_collection_link.url contains '/collections/' -%}
-      {%- liquid
-        assign sub_collection_split = sub_collection_link.url | split: '/'
-        assign sub_collection_handle = sub_collection_split | last
-        assign sub_collection = collections[sub_collection_handle]
-      -%}
+<div class="sub-collections-scroll-container">
+  <div class="grid grid--uniform sub-collections-scroll{% unless settings.collection_grid_gutter %} grid--no-gutters{% endunless %}">
+    {%- for sub_collection_link in sub_collection_links -%}
+      {%- if sub_collection_link.url contains '/collections/' -%}
+        {%- liquid
+          assign sub_collection_split = sub_collection_link.url | split: '/'
+          assign sub_collection_handle = sub_collection_split | last
+          assign sub_collection = collections[sub_collection_handle]
+        -%}
 
-      {%- if sub_collection != blank -%}
-        {%- unless parent_url == sub_collection.url -%}
-          {%- render 'collection-grid-item',
-            collection: sub_collection,
-            gridView: gridView,
-            collection_title: sub_collection_link.title,
-            per_row: per_row,
-            sizeVariable: gridView,
-            fallback: 'variable',
-          -%}
-        {%- endunless -%}
+        {%- if sub_collection != blank -%}
+          {%- unless parent_url == sub_collection.url -%}
+            {%- render 'collection-grid-item',
+              collection: sub_collection,
+              gridView: gridView,
+              collection_title: sub_collection_link.title,
+              per_row: per_row,
+              sizeVariable: gridView,
+              fallback: 'variable',
+            -%}
+          {%- endunless -%}
+        {%- endif -%}
       {%- endif -%}
-    {%- endif -%}
-  {%- endfor -%}
+    {%- endfor -%}
+  </div>
 </div>
 
